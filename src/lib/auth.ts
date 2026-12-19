@@ -10,14 +10,14 @@ export type User = {
 // Akun contoh untuk mencoba aplikasi. Bukan akun sungguhan.
 export const DEMO_ACCOUNTS: ReadonlyArray<User & { password: string }> = [
   {
-    nama: "Andi Pratama",
+    nama: "Nur Anisyah",
     email: "admin@firewatch.id",
     password: "admin123",
     role: "admin",
     area: "Pusat Komando",
   },
   {
-    nama: "Nur Aisyah",
+    nama: "Choii",
     email: "client@firewatch.id",
     password: "client123",
     role: "client",

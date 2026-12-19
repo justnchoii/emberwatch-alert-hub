@@ -52,10 +52,10 @@ export type Laporan = {
 };
 
 export const LAPORAN_AWAL: Laporan[] = [
-  { id: "LPR-0218", pelapor: "Nur Aisyah", kecamatan: "Panakkukang", alamat: "Jl. Boulevard No. 12", keterangan: "Asap tebal keluar dari lantai dua ruko, tercium bau kabel terbakar.", tingkat: "Tinggi", status: "Menunggu", waktu: "19 Des 2026, 11.30" },
+  { id: "LPR-0218", pelapor: "Choii", kecamatan: "Panakkukang", alamat: "Jl. Boulevard No. 12", keterangan: "Asap tebal keluar dari lantai dua ruko, tercium bau kabel terbakar.", tingkat: "Tinggi", status: "Menunggu", waktu: "19 Des 2026, 11.30" },
   { id: "LPR-0217", pelapor: "Rahmat Hidayat", kecamatan: "Tallo", alamat: "Lr. 7, Jl. Tinumbu", keterangan: "Api merambat ke tiga rumah kayu, warga mengungsi.", tingkat: "Kritis", status: "Terverifikasi", waktu: "19 Des 2026, 10.14" },
   { id: "LPR-0216", pelapor: "Siti Marlina", kecamatan: "Tamalanrea", alamat: "Jl. Perintis Kemerdekaan Km 12", keterangan: "Lahan ilalang terbakar dekat pagar kampus.", tingkat: "Sedang", status: "Terverifikasi", waktu: "19 Des 2026, 08.25" },
-  { id: "LPR-0215", pelapor: "Nur Aisyah", kecamatan: "Panakkukang", alamat: "Jl. Toddopuli Raya", keterangan: "Percikan api dari tiang listrik saat hujan.", tingkat: "Sedang", status: "Menunggu", waktu: "19 Des 2026, 06.50" },
+  { id: "LPR-0215", pelapor: "Choii", kecamatan: "Panakkukang", alamat: "Jl. Toddopuli Raya", keterangan: "Percikan api dari tiang listrik saat hujan.", tingkat: "Sedang", status: "Menunggu", waktu: "19 Des 2026, 06.50" },
   { id: "LPR-0214", pelapor: "Dedi Kurniawan", kecamatan: "Rappocini", alamat: "Jl. Hertasning Baru", keterangan: "Tempat sampah terbakar di depan minimarket.", tingkat: "Rendah", status: "Terverifikasi", waktu: "18 Des 2026, 21.05" },
   { id: "LPR-0213", pelapor: "Fitriani", kecamatan: "Mariso", alamat: "Jl. Rajawali", keterangan: "Melihat asap, ternyata pembakaran sampah terkendali.", tingkat: "Rendah", status: "Ditolak", waktu: "18 Des 2026, 17.40" },
 ];
