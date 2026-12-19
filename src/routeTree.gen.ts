@@ -10,33 +10,83 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as AuthDashboardRouteImport } from './routes/_auth/dashboard'
+import { Route as AuthLaporanRouteImport } from './routes/_auth/laporan'
+import { Route as AuthPeringatanRouteImport } from './routes/_auth/peringatan'
+import { Route as AuthSensorRouteImport } from './routes/_auth/sensor'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthDashboardRoute = AuthDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthLaporanRoute = AuthLaporanRouteImport.update({
+  id: '/laporan',
+  path: '/laporan',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthPeringatanRoute = AuthPeringatanRouteImport.update({
+  id: '/peringatan',
+  path: '/peringatan',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSensorRoute = AuthSensorRouteImport.update({
+  id: '/sensor',
+  path: '/sensor',
+  getParentRoute: () => AuthRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof AuthDashboardRoute
+  '/laporan': typeof AuthLaporanRoute
+  '/peringatan': typeof AuthPeringatanRoute
+  '/sensor': typeof AuthSensorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof AuthDashboardRoute
+  '/laporan': typeof AuthLaporanRoute
+  '/peringatan': typeof AuthPeringatanRoute
+  '/sensor': typeof AuthSensorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_auth': typeof AuthRouteWithChildren
+  '/_auth/dashboard': typeof AuthDashboardRoute
+  '/_auth/laporan': typeof AuthLaporanRoute
+  '/_auth/peringatan': typeof AuthPeringatanRoute
+  '/_auth/sensor': typeof AuthSensorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/dashboard' | '/laporan' | '/peringatan' | '/sensor'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/dashboard' | '/laporan' | '/peringatan' | '/sensor'
+  id:
+    | '__root__'
+    | '/'
+    | '/_auth'
+    | '/_auth/dashboard'
+    | '/_auth/laporan'
+    | '/_auth/peringatan'
+    | '/_auth/sensor'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +98,63 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/dashboard': {
+      id: '/_auth/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthDashboardRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/laporan': {
+      id: '/_auth/laporan'
+      path: '/laporan'
+      fullPath: '/laporan'
+      preLoaderRoute: typeof AuthLaporanRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/peringatan': {
+      id: '/_auth/peringatan'
+      path: '/peringatan'
+      fullPath: '/peringatan'
+      preLoaderRoute: typeof AuthPeringatanRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/sensor': {
+      id: '/_auth/sensor'
+      path: '/sensor'
+      fullPath: '/sensor'
+      preLoaderRoute: typeof AuthSensorRouteImport
+      parentRoute: typeof AuthRoute
+    }
   }
 }
 
+interface AuthRouteChildren {
+  AuthDashboardRoute: typeof AuthDashboardRoute
+  AuthLaporanRoute: typeof AuthLaporanRoute
+  AuthPeringatanRoute: typeof AuthPeringatanRoute
+  AuthSensorRoute: typeof AuthSensorRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthDashboardRoute: AuthDashboardRoute,
+  AuthLaporanRoute: AuthLaporanRoute,
+  AuthPeringatanRoute: AuthPeringatanRoute,
+  AuthSensorRoute: AuthSensorRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

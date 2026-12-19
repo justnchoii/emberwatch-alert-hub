@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sign-in is a demo: accounts and role permissions live in `src/lib/auth.ts`, session and all mock data state in `src/hooks/use-app.tsx` (no backend). Why: the app is a mockup; move both to Lovable Cloud together if real accounts are requested.
+- Signed-in pages live under the pathless layout `src/routes/_auth.tsx`, which redirects to `/` when signed out. Why: one guard and one shell for every page.

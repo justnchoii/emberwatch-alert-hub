@@ -72,78 +72,55 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-primary-glow: var(--primary-glow);
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
+/* Dark fire theme: the app is dark only, so :root holds the dark values. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+  --radius: 0.5rem;
+  --background: oklch(0.135 0.012 40);
+  --foreground: oklch(0.96 0.015 70);
+  --card: oklch(0.18 0.016 40);
+  --card-foreground: oklch(0.96 0.015 70);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --primary: oklch(0.69 0.21 40);
+  --primary-foreground: oklch(0.14 0.02 40);
+  --primary-glow: oklch(0.82 0.17 78);
+  --secondary: oklch(0.24 0.02 40);
+  --secondary-foreground: oklch(0.96 0.015 70);
+  --muted: oklch(0.22 0.015 40);
+  --muted-foreground: oklch(0.72 0.03 60);
+  --accent: oklch(0.29 0.045 40);
+  --accent-foreground: oklch(0.96 0.015 70);
+  --destructive: oklch(0.64 0.24 25);
+  --destructive-foreground: oklch(0.98 0.01 70);
+  --success: oklch(0.74 0.16 150);
+  --warning: oklch(0.83 0.16 88);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.69 0.21 40);
+  --chart-1: oklch(0.64 0.24 25);
+  --chart-2: oklch(0.69 0.21 40);
+  --chart-3: oklch(0.83 0.16 88);
+  --chart-4: oklch(0.74 0.16 150);
+  --chart-5: oklch(0.6 0.05 60);
+  --sidebar: oklch(0.16 0.014 40);
+  --sidebar-foreground: oklch(0.96 0.015 70);
+  --sidebar-primary: oklch(0.69 0.21 40);
+  --sidebar-primary-foreground: oklch(0.14 0.02 40);
+  --sidebar-accent: oklch(0.24 0.03 40);
+  --sidebar-accent-foreground: oklch(0.96 0.015 70);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.69 0.21 40);
+  --gradient-fire: linear-gradient(135deg, oklch(0.6 0.24 25), oklch(0.7 0.21 42) 55%, oklch(0.84 0.17 82));
+  --shadow-ember: 0 12px 40px -12px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
 @layer base {
@@ -154,5 +131,87 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+}
+
+@utility bg-fire {
+  background-image: var(--gradient-fire);
+}
+
+@utility text-fire {
+  background-image: var(--gradient-fire);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-ember {
+  box-shadow: var(--shadow-ember);
+}
+
+@utility bg-embers {
+  background-image:
+    radial-gradient(60% 45% at 50% 105%, color-mix(in oklab, var(--primary) 38%, transparent), transparent 70%),
+    radial-gradient(35% 30% at 15% 100%, color-mix(in oklab, var(--destructive) 30%, transparent), transparent 70%),
+    radial-gradient(35% 30% at 88% 100%, color-mix(in oklab, var(--primary-glow) 18%, transparent), transparent 70%);
+}
+
+@utility ember {
+  position: absolute;
+  bottom: -8px;
+  border-radius: 9999px;
+  background: var(--primary-glow);
+  box-shadow: 0 0 10px 2px color-mix(in oklab, var(--primary) 80%, transparent);
+  animation: ember-rise linear infinite;
+}
+
+@utility flicker {
+  animation: flicker 2.4s ease-in-out infinite;
+}
+
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(24px, -85vh, 0) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0.78;
+    transform: scale(0.96);
+  }
+  70% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember,
+  .flicker {
+    animation: none;
+  }
+  .ember {
+    display: none;
   }
 }
